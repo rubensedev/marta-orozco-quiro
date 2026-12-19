@@ -1,0 +1,5 @@
+#!/bin/sh
+# Lint before committing. Skipped when the project has no lint command.
+echo "pre-commit: lint"
+npm run check
+exit $?
