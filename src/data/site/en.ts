@@ -316,6 +316,13 @@ export const en = {
         "Ideal for reducing stress, improving rest and giving yourself a moment just for you. One of the main goals of this massage is to relax the whole body through long, gliding strokes over the muscles.",
       imageAlt: "Relaxing setting for a body massage.",
     },
+    "pulso-termico": {
+      bookingValue: "Thermal Pulse Massage",
+      title: "Thermal Pulse Massage",
+      description:
+        "Let the warmth of volcanic basalt stones envelop you in this massage, which combines their thermal properties with relaxing and/or deep-tissue techniques. The heat prepares the muscles and helps release tension, while manual techniques work on the areas that need it most, leaving a deep sense of well-being, relief and disconnection.",
+      imageAlt: "Thermal Pulse Massage with volcanic basalt stones.",
+    },
     detox: {
       bookingValue: "Detox Massage",
       title: "Detox",

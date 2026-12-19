@@ -80,6 +80,18 @@ export const sharedTreatments = [
     ],
   },
   {
+    id: "pulso-termico",
+    image: "/assets/images/pulso-termico.webp",
+    imagePosition: "end" as const,
+    durations: [
+      {
+        min: 50,
+        price: 40,
+        tidycalUrl: "https://tidycal.com/martaorozcoquiro/masaje-con-piedras-calientes",
+      },
+    ],
+  },
+  {
     id: "detox",
     image: "/assets/images/detox.webp",
     imagePosition: "end" as const,
@@ -115,7 +127,7 @@ export const sharedRituals = [
     id: "ritual-desconexion",
     iconClass: "fa-solid fa-spa",
     duration: 80,
-    price: 55,
+    price: 60,
     tidycalUrl: "https://tidycal.com/martaorozcoquiro/ritualdesconexiontotal-80",
   },
   {
