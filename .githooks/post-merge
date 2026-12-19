@@ -15,7 +15,6 @@ fi
 # prune) was merged and removed on the remote, so that case is deleted with
 # `-D` and its last commit is printed: `git branch <name> <sha>` brings it back.
 integration="develop"
-[ -n "$integration" ] || integration="main"
 
 git fetch --prune --quiet 2>/dev/null || true
 

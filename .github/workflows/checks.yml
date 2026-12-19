@@ -6,6 +6,9 @@ on:
       - main
       - develop
   pull_request:
+    branches:
+      - main
+      - develop
 
 permissions:
   contents: read
@@ -25,3 +28,7 @@ jobs:
         run: npm run check
       - name: build
         run: npm run build
+      - name: assert dist artifacts
+        run: |
+          test -f dist/robots.txt
+          ls dist/sitemap-index.xml dist/sitemap-*.xml 2>/dev/null | grep -q .
