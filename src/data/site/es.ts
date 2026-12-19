@@ -324,6 +324,13 @@ export const es = {
         "Ideal para reducir el estrés, mejorar el descanso y regalarte un momento para ti. Uno de los objetivos principales de este masaje es relajar todo el cuerpo mediante movimientos largos y deslizantes sobre los músculos.",
       imageAlt: "Ambiente relajante para masaje corporal.",
     },
+    "pulso-termico": {
+      bookingValue: "Masaje Pulso Térmico",
+      title: "Pulso Térmico",
+      description:
+        "Déjate envolver por el calor de las piedras volcánicas de basalto en este masaje que combina sus propiedades térmicas con técnicas relajantes y/o descontracturantes. El calor ayuda a preparar la musculatura y favorece la liberación de tensiones, mientras las maniobras manuales trabajan de forma personalizada las zonas que más lo necesitan, proporcionando una profunda sensación de bienestar, alivio y desconexión.",
+      imageAlt: "Masaje Pulso Térmico con piedras volcánicas de basalto.",
+    },
     detox: {
       bookingValue: "Masaje Detox",
       title: "Detox",
