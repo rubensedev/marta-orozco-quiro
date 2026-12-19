@@ -10,6 +10,15 @@ Landing page built with Astro for Marta Orozco, a professional quiromasajista ba
 
 Styling uses Tailwind utilities in `.astro` templates plus leftover CSS in `src/styles/global.css`. Sass is gone.
 
+## Base and workflow
+
+The repository base is managed by [`hot-start-gh`](https://www.npmjs.com/package/hot-start-gh) v0.6.1; `hot-start-gh.json` records the answers and `.hot-start-gh/baseline/` the generated files.
+
+- `main` is production only and `develop` is the GitHub default branch where work integrates; both are protected. `main` receives changes through a pull request from `develop`.
+- `AGENTS.md` is the agent entry point, `docs/index.md` is the knowledge router, and `CONTRIBUTING.md` covers issues, commits and pull requests.
+- `npm run check`, `npm run build` and `node tools/check-docs.mjs` are run by CI on pushes to `main` and `develop` and on pull requests.
+- Update the generated base with `npx hot-start-gh@0.6.1 upgrade` (dry run) or `--apply`; see `CONTRIBUTING.md`.
+
 ## Requirements
 
 - Node.js `>=22.12.0`
