@@ -1,19 +1,24 @@
 # Branching model
 
-One long-lived branch and short-lived work branches. Nothing else is permanent.
+Two long-lived branches and short-lived work branches. Nothing else is permanent.
 
-## The long-lived branch
+## The long-lived branches
 
 | Branch | Role |
 | --- | --- |
-| `develop` | What the world consumes and where work integrates. Every work branch is cut from here. |
+| `main` | Production only. It receives changes through a pull request from `develop`. |
+| `develop` | Where work integrates, the base for every work branch, and the GitHub default branch — a pull request targets it. |
 
-Here the integration branch *is* the default branch: there is one long-lived
-branch and nothing needs syncing. The repository still keeps `main` as a legacy
-branch, but `develop` is the default branch and the base for every work branch.
+This repository has no release layer, so nothing feeds `main` automatically: a
+maintainer opens the pull request from `develop` when production moves.
+`develop` is the GitHub default branch, so clones land there and a pull request
+opened without an explicit base targets it.
 
-`develop` does not accept a direct push once protection is applied: a pull
-request is the only way in, and deleting or force-pushing it is refused.
+Neither branch accepts a direct push once protection is applied: a pull request
+is the only way in, and deleting or force-pushing either one is refused.
+
+Both are protected by `node tools/setup-branches.mjs`: `develop`, the
+integration branch and GitHub default, and `main`, the production branch.
 
 ## Work branches
 
@@ -34,11 +39,12 @@ Remote branches delete themselves: the repository setting
 merges. That is GitHub's job, and no script here is needed for it.
 
 Closing keywords link a pull request to its issue only when the base is the
-repository **default** branch. When production stays the default and work
-integrates elsewhere, `.github/workflows/link-pull-requests.yml` and
-`node tools/link-pull-requests.mjs` create the same Development-panel link from
-`Closes #N` in the body. Issues still close on a default-branch merge (or by
-hand). [github-project.md](github-project.md) has the table and the commands.
+repository **default** branch, which here is `develop`. The compensation for a
+base that is not the default is kept anyway:
+`.github/workflows/link-pull-requests.yml` and `node tools/link-pull-requests.mjs`
+create the Development-panel link from `Closes #N` in the body, and issues close
+on a default-branch merge or by hand. [github-project.md](github-project.md) has
+the table and the commands.
 
 Local branches cannot be deleted from GitHub — it cannot reach your disk. The
 `post-merge` hook does that: after every merge or pull it fetches with `--prune`

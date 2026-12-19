@@ -6,7 +6,7 @@ Two long-lived branches and short-lived work branches. Nothing else is permanent
 
 | Branch | Role |
 | --- | --- |
-| `develop` | What the world consumes. It receives merges only when a release is cut. |
+| `main` | What the world consumes. It receives merges only when a release is cut. |
 | `develop` | Where work integrates. Every work branch is cut from here. |
 
 The two names may be the same branch: when the integration branch *is* the
@@ -16,7 +16,7 @@ release workflow's sync job is skipped.
 Neither accepts a direct push once protection is applied: a pull request is the
 only way in, and deleting or force-pushing either one is refused.
 
-After a release, the version bump lands on `develop` first. Sync it
+After a release, the version bump lands on `main` first. Sync it
 back into `develop` before more work piles onto a stale version —
 the release workflow opens that pull request; details live in
 [releases.md](releases.md).

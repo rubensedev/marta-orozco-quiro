@@ -15,14 +15,14 @@ fi
 # prune) was merged and removed on the remote, so that case is deleted with
 # `-D` and its last commit is printed: `git branch <name> <sha>` brings it back.
 integration="develop"
-[ -n "$integration" ] || integration="develop"
+[ -n "$integration" ] || integration="main"
 
 git fetch --prune --quiet 2>/dev/null || true
 
 current=$(git rev-parse --abbrev-ref HEAD 2>/dev/null)
 for branch in $(git for-each-ref --format='%(refname:short)' refs/heads 2>/dev/null); do
   case "$branch" in
-    "$current"|"$integration"|"develop") continue ;;
+    "$current"|"$integration"|"main") continue ;;
   esac
   if git merge-base --is-ancestor "$branch" "$integration" 2>/dev/null; then
     if git branch -d "$branch" >/dev/null 2>&1; then

@@ -149,9 +149,9 @@ after each issue.
 node tools/setup-branches.mjs
 ```
 
-Creates the integration branch, protects it and the default branch, and enables
-delete-branch-on-merge. It needs `gh` authenticated with the `repo` scope and
-admin on the repository.
+Creates `develop` (the integration branch, cut from `main` if it is absent),
+protects both `develop` and `main`, and enables delete-branch-on-merge. It needs
+`gh` authenticated with the `repo` scope and admin on the repository.
 
 On a private repository on a free plan GitHub offers no branch protection. The
 script says so as a known limitation, distinct from a missing permission, and

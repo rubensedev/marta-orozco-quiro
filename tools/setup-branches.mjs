@@ -19,7 +19,7 @@
 import { spawnSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 
-const DEFAULT_BRANCH = 'develop';
+const DEFAULT_BRANCH = 'main';
 const INTEGRATION_BRANCH = 'develop'.trim() || DEFAULT_BRANCH;
 
 const PROTECTION = {

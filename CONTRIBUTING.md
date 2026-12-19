@@ -36,8 +36,8 @@ The taxonomy is applied with `node tools/apply-labels.mjs`. See [docs/knowledge/
 
 ## Branches
 
-- `develop` is the production branch. It receives merges only from a release.
-- `develop` is where work integrates, and it is the base for new branches.
+- `main` is production only. This repository has no release layer, so `main` receives changes through a pull request from `develop`.
+- `develop` is where work integrates, it is the base for new branches, and it is the GitHub default branch, so pull requests target it.
 - Branch names match `^(feat|fix|chore|docs|style|refactor|perf|test|build|ci|revert)\/[a-z0-9._-]+$`. Prefer `feat/12-short-slug` when you want the issue number in the branch name.
 
 ## Commits
